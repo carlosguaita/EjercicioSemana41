@@ -20,6 +20,13 @@ int main (int argc, char *argv[]) {
         case 2:
             verInventario(nombres,precio,stock,cont);
             break;
+        case 3:
+            encontrarMasBarato(nombres,precio,cont);
+            encontrarMasCaro(nombres,precio,cont);
+            break;
+        case 4:
+            buscarProducto(nombres,precio,cont);
+            break;
         default:
             break;
         }

@@ -14,17 +14,17 @@ int menu(){
     return opc;
 }
 
-int registrarProducto(char nombres[10][20], float precio[10], int stock[10], int cont){
+int registrarProducto(char nombres[10][20], float *precio, int *stock, int cont){
     printf("Ingrese el nombre del producto %d: ",cont);
     leerCadena(nombres[cont],20);
     printf("Ingrese el precio del producto %d: ",cont);
-    precio[cont] = validarFloatConRango(0,10000);
+    *(precio + cont) = validarFloatConRango(0,10000);
     printf("Ingrese el stock del producto %d: ",cont);
-    stock[cont] = validarEnteroConRango(0,1000);
+    *(stock + cont) = validarEnteroConRango(0,1000);
     return cont + 1;
 }
 
-void verInventario(char nombres[10][20], float precio[10], int stock[10], int cont){
+void verInventario(char nombres[10][20], float *precio, int *stock, int cont){
     float totalProducto = 0;
     float totalInventario = 0;
     float precioPromedio = 0;
@@ -43,7 +43,60 @@ void verInventario(char nombres[10][20], float precio[10], int stock[10], int co
     printf("Precio promedio de los productos: %.2f\n",precioPromedio);
 }
 
-void leerCadena(char cadena[], int n){
+void encontrarMasCaro(char nombres[10][20], float *precio, int cont){
+    float max = 0;
+    int indice = 0;
+    for (int i = 0; i < cont; i++)
+    {
+        if (precio[i] >= max)
+        {
+            max = precio[i];
+            indice = i;
+        }
+    }
+    printf("El producto mas caro es: %s con el precio: %.2f\n",nombres[indice],precio[indice]);
+}
+
+void buscarProducto(char nombres[10][20], float *precio, int cont){
+    char nombreBuscar[20];
+    int f=0;
+    printf("Ingrese el nombre del producto que desea buscar: ");
+    leerCadena(nombreBuscar,20);
+    for (int i = 0; i < cont; i++)
+    {
+        if (strcmp(nombres[i],nombreBuscar)==0)
+        {
+            printf("Se encontro el producto\n");
+            printf("Nombre: %s\n",nombres[i]);
+            printf("Precio: %.2f\n",precio[i]);
+            f=1;
+            break;
+        }
+    }
+    if (f==0)
+    {
+        printf("No se encontro el producto\n");
+    }
+
+}
+
+
+void encontrarMasBarato(char nombres[10][20], float *precio, int cont){
+    float min = 10000;
+    int indice = 0;
+
+    for (int i = 0; i < cont; i++)
+    {
+        if (precio[i] < min)
+        {
+            min = precio[i];
+            indice = i;
+        }
+    }
+    printf("El producto mas barato es: %s con el precio: %.2f\n",nombres[indice],precio[indice]);
+}
+
+void leerCadena(char *cadena, int n){
     int len;
     fgets(cadena,n,stdin);
     len = strlen(cadena) - 1;
